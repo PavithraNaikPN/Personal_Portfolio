@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pavithra P Naik | Professional Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* reset & base */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f0f7 100%);
+            color: #2c3e50;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: #ecf0f1;
+            padding: 80px 20px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(52, 152, 219, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(46, 204, 113, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            animation: slideDown 0.6s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 19px;
+            margin-top: 12px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            animation: fadeIn 0.8s ease 0.2s both;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            padding: 16px 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        nav a {
+            text-decoration: none;
+            margin: 0 18px;
+            color: #34495e;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s, border-bottom 0.3s;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover {
+            color: #2980b9;
+            border-bottom: 2px solid #2980b9;
+        }
+
+        section {
+            padding: 65px 20px;
+            max-width: 1000px;
+            margin: auto;
+            position: relative;
+        }
+
+        section:nth-child(odd) {
+            background: linear-gradient(180deg, rgba(245, 247, 250, 0.8) 0%, rgba(232, 240, 247, 0.5) 100%);
+        }
+
+        section#about::before,
+        section#education::before,
+        section#internship::before,
+        section#certifications::before,
+        section#projects::before,
+        section#skills::before,
+        section#contact::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #2980b9, transparent);
+        }
+
+        h2 {
+            color: #34495e;
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #2980b9, #3498db, #e74c3c);
+            border-radius: 2px;
+            animation: expandWidth 0.8s ease;
+        }
+
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 80px; }
+        }
+
+        h3 {
+            color: #2c3e50;
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        h3:before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #2980b9;
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 28px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 5px solid #2980b9;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(41, 128, 185, 0.1), transparent);
+            transition: right 0.5s ease;
+        }
+
+        .card:hover::before {
+            right: 100%;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 32px rgba(41, 128, 185, 0.2);
+            transform: translateY(-6px);
+            border-left-color: #e74c3c;
+        }
+
+        ul {
+            margin-left: 24px;
+        }
+
+        ul li {
+            margin-bottom: 12px;
+            color: #34495e;
+            transition: color 0.2s, transform 0.2s;
+            position: relative;
+            padding-left: 8px;
+        }
+
+        ul li:hover {
+            color: #2980b9;
+            transform: translateX(4px);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: #ecf0f1;
+            text-align: center;
+            padding: 35px 28px;
+            margin-top: 30px;
+            box-shadow: 0 -6px 20px rgba(0,0,0,0.15);
+            position: relative;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* back to top button */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #2980b9;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            margin-right: 10px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(41, 128, 185, 0.3);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: left 0.5s;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #1c5980, #2980b9);
+            box-shadow: 0 8px 28px rgba(41, 128, 185, 0.45);
+            transform: translateY(-3px);
+            letter-spacing: 1px;
+        }
+
+        .skills span {
+            display: inline-block;
+            background: linear-gradient(135deg, #ecf0f1, #e8f0f7);
+            color: #2980b9;
+            padding: 10px 16px;
+            border-radius: 25px;
+            margin: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skills span::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: left 0.5s;
+        }
+
+        .skills span:hover {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            color: white;
+            box-shadow: 0 6px 16px rgba(41, 128, 185, 0.35);
+            transform: translateY(-3px) scale(1.08);
+        }
+
+        a {
+            color: #2980b9;
+        }
+
+        a:hover {
+            color: #1c5980;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 36px;
+            }
+
+            header p {
+                font-size: 16px;
+            }
+
+            nav {
+                padding: 12px 10px;
+            }
+
+            nav a {
+                margin: 0 10px;
+                font-size: 13px;
+            }
+
+            section {
+                padding: 40px 15px;
+            }
+
+            h2 {
+                font-size: 26px;
+                margin-bottom: 20px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .btn {
+                padding: 10px 18px;
+                font-size: 14px;
+                margin-right: 5px;
+            }
+
+            .skills span {
+                padding: 8px 12px;
+                font-size: 13px;
+                margin: 5px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 50px 15px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            header p {
+                font-size: 14px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 12px;
+            }
+
+            section {
+                padding: 30px 12px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+        }
+
+        /* Accessibility */
+        :focus-visible {
+            outline: 2px solid #2980b9;
+            outline-offset: 2px;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #2980b9;
+            outline-offset: 4px;
+        }
+
+        /* Performance & animations */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Highlight badge for featured skills */
+        .badge-featured {
+            background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+            color: white !important;
+        }
+
+        /* Tech badge for projects */
+        .tech-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ecf0f1, #d5dbdb);
+            color: #34495e;
+            padding: 6px 14px;
+            border-radius: 22px;
+            margin-right: 8px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1.5px solid #bdc3c7;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            letter-spacing: 0.3px;
+        }
+
+        .tech-badge:hover {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            color: white;
+            border-color: #2980b9;
+            box-shadow: 0 4px 12px rgba(41, 128, 185, 0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Pavithra P. Naik</h1>
+    <p>MCA Candidate | Artificial Intelligence &amp; Full‑Stack Developer</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#internship">Internship</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+        <p>
+            I am a motivated MCA candidate with a solid foundation in software engineering,
+            deep learning and full‑stack web development.  I specialise in translating
+            complex requirements into reliable, scalable solutions and have a proven
+            track record of delivering AI‑driven products.
+        </p>
+        <p>
+            Core interests span Artificial Intelligence, Computer Vision, backend
+            engineering and data management.
+        </p>
+    </div>
+</section>
+
+<section id="education">
+    <h2>Education</h2>
+    <div class="card">
+        <p><strong>Master of Computer Applications (MCA)</strong><br>
+        VTU, Karnataka • Expected 2026</p>
+        <p>
+            Coursework emphasised on Artificial Intelligence, Machine Learning,
+            Web Development and Database Systems.
+        </p>
+    </div>
+</section>
+
+<section id="internship">
+    <h2>Internship Experience</h2>
+    <div class="card">
+        <h3>Full Stack Developer Intern</h3>
+        <p><strong>Company:</strong> Accolade Tech Solution Pvt. Ltd, Mangaluru</p>
+        <p><strong>Duration:</strong> January 2024 – May 2024</p>
+        
+        <ul>
+            <li>Assisted in building RESTful APIs using Node.js.</li>
+            <li>Designed and implemented MySQL database schema.</li>
+            <li>Worked on frontend development using React.js.</li>
+            <li>Collaborated with the development team on real-time project modules.</li>
+            <li>Gained hands-on experience in full-stack web application development.</li>
+        </ul>
+        <div style="margin-top: 12px;">
+            <span class="tech-badge">Node.js</span>
+            <span class="tech-badge">React.js</span>
+            <span class="tech-badge">MySQL</span>
+            <span class="tech-badge">REST APIs</span>
+        </div>
+    </div>
+</section>
+
+<section id="certifications">
+    <h2>Certifications</h2>
+    <div class="card">
+        <ul>
+            <li>Geodata Processing using Python and Machine Learning</li>
+            <li>Research Methodologies and IPR</li>
+            <li>Remote Sensing Data Analytics for Crop Production Forecasting</li>
+            <li>Conference Presentation – TECHNOVA 2025</li>
+            <li>International Conference Paper Presentation – DRISHTI 2025</li>
+            <!-- Add additional certifications as needed -->
+        </ul>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+
+    <div class="card">
+        <h3>Car Damage Detection &amp; Insurance Claim System</h3>
+        <p>Architected and implemented an AI‑powered vehicle damage detection pipeline leveraging
+           YOLOv8.  The system automates claim assessment, reducing manual inspection time and
+           improving accuracy.</p>
+        <div style="margin-top: 12px;">
+            <span class="tech-badge">YOLOv8</span>
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">Deep Learning</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Apple Leaf Disease Detection</h3>
+        <p>Developed a computer‑vision application in Python using TensorFlow/Keras and OpenCV to
+           classify agricultural leaf diseases with high precision, accompanied by a simple UI for
+           end‑users.</p>
+        <div style="margin-top: 12px;">
+            <span class="tech-badge">TensorFlow</span>
+            <span class="tech-badge">Python</span>
+            <span class="tech-badge">OpenCV</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Tourist Planner Web Application</h3>
+        <p>Built a responsive planning portal using Bootstrap, PHP and MySQL.  Features include
+           authenticated user accounts, itinerary booking, search capabilities and an administrative
+           dashboard.</p>
+        <div style="margin-top: 12px;">
+            <span class="tech-badge">PHP</span>
+            <span class="tech-badge">MySQL</span>
+            <span class="tech-badge">Bootstrap</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Online Exam Seat Generator</h3>
+        <p>Java desktop application built with Swing and AWT providing authenticated access and
+           an automated algorithm for seating allocation based on input parameters.</p>
+        <div style="margin-top: 12px;">
+            <span class="tech-badge">Java</span>
+            <span class="tech-badge">Swing/AWT</span>
+            <span class="tech-badge">Algorithm Design</span>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="card skills">
+        <span>Java</span>
+        <span>Python</span>
+        <span>C / C++</span>
+        <span>HTML / CSS / JavaScript</span>
+        <span>React</span>
+        <span>MySQL</span>
+        <span>TensorFlow</span>
+        <span>OpenCV</span>
+        <span>YOLOv8</span>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact &amp; Connect</h2>
+    <div class="card">
+        <p><strong>Email:</strong> <a href="mailto:pavithranaikpn@gmail.com">pavithranaikpn@gmail.com</a></p>
+        <p><strong>Location:</strong> Bantwal, Karnataka, India</p>
+        <p style="margin-top: 20px;">Connect with me on social platforms:</p>
+        <div style="margin-top: 15px;">
+            <a href="https://linkedin.com/in/pavithra-p-naik" class="btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="/e:\portfolio\Pavithra_.Resume.pdf" class="btn" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© <span id="year"></span> Pavithra P. Naik · All rights reserved.</p>
+</footer>
+
+<script>
+    // set current year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+    <div id="backToTop" aria-label="Back to top">↑</div>
+
+<script>
+    // set current year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // back to top visibility
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backBtn.classList.add('show');
+        } else {
+            backBtn.classList.remove('show');
+        }
+    });
+    backBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>
