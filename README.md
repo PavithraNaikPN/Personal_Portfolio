@@ -1,7 +1,7 @@
 # Personal_Portfolio
 # 👋 Hi, I'm Pavithra P Naik
 
-🎓 MCA Student | 🤖 AI & Deep Learning Enthusiast | 💻 Full Stack Developer  
+🎓 MCA Graduated | 🤖 AI & Deep Learning Enthusiast | 💻 Full Stack Developer  
 
 I am passionate about building intelligent systems and real-world web applications.  
 My interests include Artificial Intelligence, Computer Vision, Backend Development, and Database Systems.
@@ -10,7 +10,7 @@ My interests include Artificial Intelligence, Computer Vision, Backend Developme
 
 ## 🚀 About Me
 
-- 🎓 Pursuing Master of Computer Applications (MCA)
+- 🎓 Completed Master of Computer Applications (MCA)
 - 💡 Interested in AI, Machine Learning & Full Stack Development
 - 📍 Karnataka, India
 - 📫 Reach me at: pavithranaikpn@gmail.com
